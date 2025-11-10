@@ -35,12 +35,13 @@ export function LessonList({ lessons }: LessonListProps) {
   }, []);
 
   const handleToggleComplete = (lessonId: string) => {
-    const newCompletedLessons = completedLessons.includes(lessonId)
-      ? completedLessons.filter((id) => id !== lessonId)
-      : [...completedLessons, lessonId];
-    
-    setCompletedLessons(newCompletedLessons);
-    sessionStorage.setItem("lessonProgress", JSON.stringify(newCompletedLessons));
+    setCompletedLessons((prevCompleted) => {
+        const newCompletedLessons = prevCompleted.includes(lessonId)
+        ? prevCompleted.filter((id) => id !== lessonId)
+        : [...prevCompleted, lessonId];
+        sessionStorage.setItem("lessonProgress", JSON.stringify(newCompletedLessons));
+        return newCompletedLessons;
+    });
   };
   
   const openModal = (lesson: Lesson) => {
