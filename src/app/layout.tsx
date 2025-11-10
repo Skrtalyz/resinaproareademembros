@@ -4,7 +4,7 @@ import { AuthProvider } from "@/hooks/use-auth";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Resin Art Pro Academy",
+  title: "area de membros - resina pro",
   description: "Área de membros do curso Arte em Resina Profissional.",
 };
 
