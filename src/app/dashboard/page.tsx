@@ -3,10 +3,10 @@
 import { useAuth } from "@/hooks/use-auth";
 import { ProgressCard } from "@/components/dashboard/progress-card";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { lessons } from "@/lib/lessons";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -16,7 +16,8 @@ export default function DashboardPage() {
     const storedProgress = sessionStorage.getItem("lessonProgress");
     if (storedProgress) {
       const progress = JSON.parse(storedProgress);
-      setCompletedCount(progress.length || 0);
+      const uniqueLessons = new Set(progress);
+      setCompletedCount(uniqueLessons.size || 0);
     }
   }, []);
 
@@ -38,10 +39,10 @@ export default function DashboardPage() {
         <div className="bg-card rounded-lg flex flex-col items-center justify-center p-8 border border-primary/20 shadow-lg shadow-primary/5">
              <h3 className="font-headline text-2xl text-center mb-4">Pronto para começar?</h3>
              <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 group">
-                <Link href="/dashboard/aulas">
+                <a href="https://www.youtube.com/playlist?list=PLo6LBSqCDWdpsErLw53Liq_jhARrRb2GZ" target="_blank" rel="noopener noreferrer">
                     Ver Aulas
                     <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
+                </a>
              </Button>
         </div>
       </div>

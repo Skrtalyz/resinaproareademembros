@@ -30,7 +30,16 @@ export function LessonList({ lessons }: LessonListProps) {
   useEffect(() => {
     const storedProgress = sessionStorage.getItem("lessonProgress");
     if (storedProgress) {
-      setCompletedLessons(JSON.parse(storedProgress));
+        try {
+            const progress = JSON.parse(storedProgress);
+            // Ensure it's an array before setting state
+            if(Array.isArray(progress)) {
+                setCompletedLessons(progress);
+            }
+        } catch (e) {
+            console.error("Failed to parse lesson progress from sessionStorage", e);
+            setCompletedLessons([]);
+        }
     }
   }, []);
 
